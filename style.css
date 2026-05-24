@@ -1,0 +1,316 @@
+:root {
+    --bts-purple: #1f0b3a;
+    --bts-light-purple: #9C27B0;
+    --bts-gold: #c5a059;
+    --bg-dark: #0a0314;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at center, #1f0b3a 0%, var(--bg-dark) 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px; 
+    padding: 20px;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.main-title {
+    font-size: 2.2rem;
+    text-shadow: 0 0 15px var(--bts-light-purple), 0 0 5px #fff;
+    margin-bottom: 5px;
+    letter-spacing: 3px;
+}
+.main-subtitle {
+    font-size: 1rem;
+    color: var(--bts-gold);
+    letter-spacing: 6px;
+    margin-bottom: 50px;
+}
+.section-title {
+    font-size: 1.6rem;
+    margin-bottreom: 8px;
+    text-shadow: 0 0 10px var(--bts-light-purple);
+}
+.subtitle {
+    font-size: 0.9rem;
+    color: #bfa7de;
+    margin-bottom: 40px;
+}
+
+/* 全域通用按鈕 */
+.btn {
+    background: linear-gradient(45deg, #4a148c, var(--bts-light-purple));
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(156, 39, 176, 0.5);
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(156, 39, 176, 0.8);
+    border-color: #fff;
+}
+
+/* ==========================================================================
+   🎯 籤筒與動畫區
+   ========================================================================== */
+.bucket-container {
+    position: relative;
+    width: 100%;       
+    max-width: 600px;   
+    height: 500px;      
+    margin-top: -30px;  
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+}
+
+.bucket-wrapper {
+    width: 640px;       
+    cursor: pointer;
+    z-index: 5;         
+    position: relative;
+    margin-top: 20px;   
+}
+
+.bucket-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.shake-animation {
+    animation: shake 0.4s ease infinite;
+}
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-10deg) translateX(-5px); }
+    40% { transform: rotate(8deg) translateX(5px); }
+    60% { transform: rotate(-7deg) translateX(-4px); }
+    80% { transform: rotate(6deg) translateX(4px); }
+}
+
+.flying-stick {
+    position: absolute; 
+    width: 450px;       
+    height: auto;       
+    top: 150px;         
+    left: 50%;
+    transform: translate(-50%, 0); 
+    display: none;      
+    z-index: 99;        
+}
+
+.shoot-up {
+    display: block;
+    animation: steelShoot 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards; 
+}
+
+@keyframes steelShoot {
+    0% { transform: translate(-50%, 180px); opacity: 0; }
+    15% { transform: translate(-50%, 120px); opacity: 1; }
+    85% { transform: translate(-50%, -400px); opacity: 1; }
+    100% { transform: translate(-50%, -900px); opacity: 0; }
+}
+
+.hint-text {
+    color: var(--bts-gold);
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: -80px;  
+    z-index: 6;
+    position: relative;
+    animation: pulse 1.5s infinite;
+}
+
+/* ==========================================================================
+   ✨ 宇宙籤詩卡片主體
+   ========================================================================== */
+.universe-card-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+}
+
+.universe-card-bg {
+    position: relative;
+    width: 420px;               
+    height: 624px;              
+    margin: 0 auto;
+    background-image: url('https://cdn.phototourl.com/free/2026-05-21-1e105153-2849-45f7-83a3-2a2e2c3f8249.jpg'); 
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(156, 39, 176, 0.3);
+    overflow: hidden;
+}
+
+.res-message-box {
+    position: absolute;
+    top: 41.5%;        /* 關鍵修改：從 39.5% 移至 41.5%，整體再往下一點，徹底解決撞到標題的問題 */
+    left: 17%;         /* 嚴格守護：依然精準對齊左側十字星芒線 */
+    width: 66%;        /* 嚴格守護：維持完美的左右對稱寬度 */
+    height: 18%;       /* 保持外框高度 */
+    
+    display: flex;
+    align-items: flex-start; /* 讓文字從安全、拉開後的頂部起跑點開始往下排 */
+    justify-content: center;
+}
+
+/* 宇宙訊息文字：保持靠左對齊 */
+#res-message {
+    color: #2b1640;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.7;
+    letter-spacing: 1px;
+    word-break: break-word;
+    text-align: left;         /* 保持不變：文字開頭全部靠左對齊 */
+    width: 100%;
+    margin: 0;
+}
+.res-cover-box {
+    position: absolute;
+    top: 61.5%;                 
+    left: 11.5%;                
+    width: 105px;               
+    height: 105px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+#res-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.res-song-info {
+    position: absolute;
+    top: 61.5%;                 
+    left: 42%;                  
+    width: 50%;
+    height: 105px;              
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;    
+}
+
+#res-song-name {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: left;
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.music-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;           
+}
+
+.music-links a {
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: transform 0.2s;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.music-links a:hover {
+    transform: scale(1.05);
+}
+
+#link-spotify { background-color: #1DB954 !important; }
+#link-apple { background-color: #FC3C44 !important; }
+
+.res-lyrics-box {
+    position: absolute;
+    top: 84%;                 
+    left: 10%;
+    width: 80%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#res-lyrics {
+    color: #dfcaff;             
+    font-size: 0.65rem;          
+    line-height: 1.4;          
+    font-style: italic;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    white-space: normal;       
+}
+
+.retry-btn {
+    margin-top: 25px; 
+    position: static;           
+    background: linear-gradient(90deg, #6200ea 0%, #d500f9 100%); 
+    border: none;
+    padding: 12px 45px;
+    font-size: 1rem;
+    box-shadow: 0 0 15px rgba(213, 0, 249, 0.6);
+    z-index: 10;
+}
+.retry-btn:hover {
+    box-shadow: 0 0 25px rgba(213, 0, 249, 0.9);
+    transform: translateY(-2px);
+}

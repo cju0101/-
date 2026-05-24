@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>防彈宇宙籤詩</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <audio id="bg-music" loop src="https://www.image2url.com/r2/default/audio/1779544308010-e8a5427a-6b86-4e1b-ae39-9ca64304ca6b.mp3"></audio>
+<audio id="shake-sound" src="https://www.image2url.com/r2/default/audio/1779384085084-58c8ac13-6352-4845-94d0-c5db86ec4a96.mp3" preload="auto"></audio>
+
+<div class="container">
+    
+    <div id="page-start" class="page active">
+        <h1 class="main-title">防彈宇宙籤詩</h1>
+        <p class="main-subtitle">FOR ARMY</p>
+        <button class="btn" id="start-btn">開啟防彈宇宙</button>
+    </div>
+
+    <div id="page-draw" class="page">
+        <h1 class="section-title">誠心祈願</h1>
+        <p class="subtitle">凝聚你的心念，點擊籤筒開始搖動</p>
+        
+        <img id="flying-stick" class="flying-stick" src="" alt="籤枝飛出">
+        
+        <div class="bucket-container">
+            <div id="fortune-bucket" class="bucket-wrapper">
+                <img class="bucket-img" src="https://zany-harlequin-wggywxadhw.edgeone.app/9.png" alt="防彈木質籤筒">
+            </div>
+        </div>
+        
+        <p class="hint-text" id="hint-text">▼ 輕觸木質籤筒・抽取宇宙解答 ▼</p>
+    </div>
+
+    <div id="page-result" class="page">
+        <div class="universe-card-container">
+            
+            <div class="universe-card-bg">
+                
+                <div class="res-message-box">
+                    <p id="res-message">這裡放你的宇宙訊息文字...</p>
+                </div>
+
+                <div class="res-cover-box">
+                    <img id="res-cover" src="你的封面網址" alt="歌曲封面">
+                </div>
+
+                <div class="res-song-info">
+                    <h3 id="res-song-name">Yet To Come</h3>
+                   <div class="music-links">
+    <a id="link-spotify" href="#" target="_blank" rel="noopener noreferrer">Spotify</a>
+    <a id="link-apple" href="#" target="_blank" rel="noopener noreferrer">Apple Music</a>
+</div>
+                </div>
+
+                <div class="res-lyrics-box">
+                    <p id="res-lyrics">" 這裡放你的歌詞... "</p>
+                </div>
+
+            </div> 
+            
+            <button class="btn retry-btn">再次心心相印</button>
+
+        </div> 
+    </div>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
